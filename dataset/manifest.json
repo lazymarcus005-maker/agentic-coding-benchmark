@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0-pilot10",
+  "description": "10 executable benchmark cases",
+  "cases": [
+    {
+      "id": "BUG-001",
+      "level": 1
+    },
+    {
+      "id": "BUG-002",
+      "level": 1
+    },
+    {
+      "id": "BUG-003",
+      "level": 1
+    },
+    {
+      "id": "BUG-031",
+      "level": 2
+    },
+    {
+      "id": "BUG-032",
+      "level": 2
+    },
+    {
+      "id": "BUG-033",
+      "level": 2
+    },
+    {
+      "id": "BUG-034",
+      "level": 2
+    },
+    {
+      "id": "BUG-071",
+      "level": 3
+    },
+    {
+      "id": "BUG-072",
+      "level": 3
+    },
+    {
+      "id": "BUG-073",
+      "level": 3
+    }
+  ]
+}
