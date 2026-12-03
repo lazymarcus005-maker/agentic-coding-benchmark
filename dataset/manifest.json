@@ -1,6 +1,6 @@
 {
   "benchmark": "webapi-bench-100",
-  "version": "0.8.0-pilot70",
+  "version": "0.9.0-pilot78",
   "target_cases": 100,
   "distribution": {
     "level_1": 30,
@@ -70,6 +70,14 @@
     "level-2/BUG-060/metadata.json",
     "level-2/BUG-061/metadata.json",
     "level-2/BUG-062/metadata.json",
+    "level-2/BUG-063/metadata.json",
+    "level-2/BUG-064/metadata.json",
+    "level-2/BUG-065/metadata.json",
+    "level-2/BUG-066/metadata.json",
+    "level-2/BUG-067/metadata.json",
+    "level-2/BUG-068/metadata.json",
+    "level-2/BUG-069/metadata.json",
+    "level-2/BUG-070/metadata.json",
     "level-3/BUG-071/metadata.json",
     "level-3/BUG-072/metadata.json",
     "level-3/BUG-073/metadata.json",
@@ -81,7 +89,7 @@
   ],
   "pilot_distribution": {
     "level_1": 30,
-    "level_2": 32,
+    "level_2": 40,
     "level_3": 8
   }
 }
