@@ -133,5 +133,39 @@ class BugTests(unittest.TestCase):
         api.settle_payment_once("pay-1",100)
         self.assertEqual(len(api.settle_payment_once.ledger),1)
 
+
+    def test_bug_016(self):
+        self.assertEqual(api.normalize_country_code(" th "),"TH")
+
+    def test_bug_017(self):
+        self.assertEqual(api.mask_card_number("1234567890123456"),"************3456")
+
+    def test_bug_018(self):
+        self.assertEqual(api.format_currency(12.5),"12.50")
+
+    def test_bug_019(self):
+        self.assertFalse(api.parse_boolean_flag("false"))
+
+    def test_bug_020(self):
+        self.assertEqual(api.compute_average([1,2]),1.5)
+
+    def test_bug_021(self):
+        self.assertEqual(api.clamp_rating(-1),1)
+
+    def test_bug_041(self):
+        self.assertFalse(api.can_access_tenant("tenant-abc-evil","tenant-abc"))
+
+    def test_bug_042(self):
+        self.assertFalse(api.validate_transfer_currency("USD ","USD"))
+
+    def test_bug_043(self):
+        self.assertFalse(api.verify_etag("evil3",3))
+
+    def test_bug_076(self):
+        api.process_refund_once.refunds=[]
+        api.process_refund_once("refund-1",100)
+        api.process_refund_once("refund-1",100)
+        self.assertEqual(len(api.process_refund_once.refunds),1)
+
 if __name__=="__main__":
     unittest.main()
