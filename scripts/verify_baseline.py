@@ -10,8 +10,8 @@ if result.returncode:
     raise SystemExit(result.returncode)
 rows=json.loads((ROOT/"results/latest.json").read_text())["results"]
 errors=[]
-if len(rows)!=20:
-    errors.append(f"Expected 20 pilot cases; found {len(rows)}")
+if len(rows)!=30:
+    errors.append(f"Expected 30 pilot cases; found {len(rows)}")
 for row in rows:
     cid=row["case_id"]
     if row["build"]["exit_code"]!=0: errors.append(f"{cid}: build failed")
