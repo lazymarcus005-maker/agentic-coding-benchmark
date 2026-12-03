@@ -1,0 +1,30 @@
+name: Agent evaluator integrity
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Agent workspace isolation and scoring tests
+        run: python -m unittest tests.test_agent_eval -v
+      - name: Deterministic repair end-to-end
+        run: python -m benchmark.runner.agent_eval --case BUG-002 --agent mock --command 'python scripts/mock_agent.py {prompt_file}' --output results/mock-evaluation.json
+      - name: Upload evaluator results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mock-agent-results
+          path: results/mock-evaluation.json
+          if-no-files-found: ignore
