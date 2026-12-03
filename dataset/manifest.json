@@ -1,46 +1,27 @@
 {
+  "benchmark": "webapi-bench-100",
   "version": "0.2.0-pilot10",
-  "description": "10 executable benchmark cases",
+  "target_cases": 100,
+  "distribution": {
+    "level_1": 30,
+    "level_2": 40,
+    "level_3": 30
+  },
   "cases": [
-    {
-      "id": "BUG-001",
-      "level": 1
-    },
-    {
-      "id": "BUG-002",
-      "level": 1
-    },
-    {
-      "id": "BUG-003",
-      "level": 1
-    },
-    {
-      "id": "BUG-031",
-      "level": 2
-    },
-    {
-      "id": "BUG-032",
-      "level": 2
-    },
-    {
-      "id": "BUG-033",
-      "level": 2
-    },
-    {
-      "id": "BUG-034",
-      "level": 2
-    },
-    {
-      "id": "BUG-071",
-      "level": 3
-    },
-    {
-      "id": "BUG-072",
-      "level": 3
-    },
-    {
-      "id": "BUG-073",
-      "level": 3
-    }
-  ]
+    "level-1/BUG-001/metadata.json",
+    "level-1/BUG-002/metadata.json",
+    "level-1/BUG-003/metadata.json",
+    "level-2/BUG-031/metadata.json",
+    "level-2/BUG-032/metadata.json",
+    "level-2/BUG-033/metadata.json",
+    "level-2/BUG-034/metadata.json",
+    "level-3/BUG-071/metadata.json",
+    "level-3/BUG-072/metadata.json",
+    "level-3/BUG-073/metadata.json"
+  ],
+  "pilot_distribution": {
+    "level_1": 3,
+    "level_2": 4,
+    "level_3": 3
+  }
 }
