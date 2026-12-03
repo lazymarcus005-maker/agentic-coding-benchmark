@@ -1,0 +1,17 @@
+{
+  "name": "pilot10",
+  "version": "0.2.0-pilot10",
+  "cases": [
+    "BUG-001",
+    "BUG-002",
+    "BUG-003",
+    "BUG-031",
+    "BUG-032",
+    "BUG-033",
+    "BUG-034",
+    "BUG-071",
+    "BUG-072",
+    "BUG-073"
+  ],
+  "mode": "baseline"
+}
