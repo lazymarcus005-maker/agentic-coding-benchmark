@@ -269,3 +269,27 @@ def can_cancel_order(status:str):
 
 def verify_payment_currency(currency:str,expected:str):
     return currency.upper()==expected.upper()  # BUG-062: currency case must match exactly
+
+def can_read_private_record(owner_id:int,actor_id:int,is_public:bool):
+    return is_public or str(owner_id)==actor_id  # BUG-063: owner type mismatch
+
+def verify_order_state_transition(current:str,next_state:str):
+    return not (current=="cancelled" and next_state=="delivered")  # BUG-064: cancelled to shipped also forbidden
+
+def validate_billing_period(start:int,end:int):
+    return start<end  # BUG-065: single-day period is valid
+
+def validate_csv_column(column:str,allowed:list[str]):
+    return column.lower() in [a.lower() for a in allowed]  # BUG-066: case-sensitive schema
+
+def validate_webhook_timestamp(now:int,sent_at:int,window:int):
+    return abs(now-sent_at)<=window  # BUG-067: future timestamps rejected
+
+def can_access_archived_document(is_archived:bool,role:str):
+    return role=="admin" or not is_archived  # BUG-068: archive is immutable
+
+def verify_invoice_total(subtotal:int,tax:int,total:int):
+    return subtotal+tax>=total  # BUG-069: underpayment accepted
+
+def validate_otp_attempts(attempts:int,max_attempts:int):
+    return attempts<=max_attempts  # BUG-070: max attempts already exhausted
