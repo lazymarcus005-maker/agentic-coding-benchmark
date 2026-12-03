@@ -66,5 +66,38 @@ class BugTests(unittest.TestCase):
     def test_regression_inventory(self):
         self.assertEqual(api.reserve_inventory("sku-1",2)[0],200)
 
+
+    def test_bug_004(self):
+        self.assertEqual(api.create_customer("Grace")[0],201)
+
+    def test_bug_005(self):
+        self.assertEqual(api.find_product("keyboard")["id"],1)
+
+    def test_bug_006(self):
+        self.assertEqual(api.parse_page_size(1000),100)
+
+    def test_bug_007(self):
+        self.assertEqual(api.sorted_product_ids(),[1,2,3,4])
+
+    def test_bug_008(self):
+        self.assertEqual(api.normalize_display_name("  Ada   Lovelace  "),"Ada Lovelace")
+
+    def test_bug_009(self):
+        self.assertTrue(api.date_in_range(10,1,10))
+
+    def test_bug_035(self):
+        self.assertEqual(api.transfer_zero(1,2,0)[0],400)
+
+    def test_bug_036(self):
+        self.assertEqual(api.reserve_unknown_sku("missing",1)[0],404)
+
+    def test_bug_037(self):
+        self.assertFalse(api.token_valid(100,100))
+
+    def test_bug_074(self):
+        api.create_order_idempotent("retry-order","sku-1")
+        api.create_order_idempotent("retry-order","sku-1")
+        self.assertEqual(len(api.ORDERS),1)
+
 if __name__=="__main__":
     unittest.main()
