@@ -99,5 +99,39 @@ class BugTests(unittest.TestCase):
         api.create_order_idempotent("retry-order","sku-1")
         self.assertEqual(len(api.ORDERS),1)
 
+
+    def test_bug_010(self):
+        self.assertEqual(api.normalize_phone("081-234 5678"),"0812345678")
+
+    def test_bug_011(self):
+        self.assertFalse(api.is_valid_discount(100))
+
+    def test_bug_012(self):
+        self.assertEqual(api.safe_product_title({"name":"Keyboard"}),"Keyboard")
+
+    def test_bug_013(self):
+        self.assertEqual(api.truncate_description("abcdef",3),"abc")
+
+    def test_bug_014(self):
+        self.assertEqual(api.convert_cents_to_dollars(125),1.25)
+
+    def test_bug_015(self):
+        self.assertEqual([u["id"] for u in api.filter_active_users([{"id":1,"active":True},{"id":2},{"id":3,"active":False}])],[1])
+
+    def test_bug_038(self):
+        self.assertTrue(api.check_order_owner({"owner_id":7},7))
+
+    def test_bug_039(self):
+        self.assertTrue(api.enforce_daily_limit(90,10,100))
+
+    def test_bug_040(self):
+        self.assertFalse(api.verify_webhook_signature("abc-malicious","abc"))
+
+    def test_bug_075(self):
+        api.settle_payment_once.ledger=[]
+        api.settle_payment_once("pay-1",100)
+        api.settle_payment_once("pay-1",100)
+        self.assertEqual(len(api.settle_payment_once.ledger),1)
+
 if __name__=="__main__":
     unittest.main()
