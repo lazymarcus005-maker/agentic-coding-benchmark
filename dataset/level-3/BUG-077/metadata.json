@@ -1,0 +1,42 @@
+{
+  "id": "BUG-077",
+  "title": "Event publication retries duplicate messages",
+  "level": 3,
+  "category": "idempotency",
+  "application": "sample-api",
+  "timeout_seconds": 60,
+  "task_file": "task.md",
+  "allowed_tools": [
+    "read",
+    "search",
+    "edit",
+    "terminal",
+    "test"
+  ],
+  "verification": {
+    "build": [
+      "python3",
+      "-m",
+      "py_compile",
+      "applications/sample-api/app.py"
+    ],
+    "fail_to_pass": [
+      "python3",
+      "-m",
+      "unittest",
+      "tests.test_sample_api.BugTests.test_bug_077"
+    ],
+    "pass_to_pass": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_sample_api.py",
+      "-k",
+      "test_regression_"
+    ]
+  }
+}
