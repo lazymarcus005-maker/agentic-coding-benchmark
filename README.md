@@ -2,7 +2,7 @@
 
 Experimental coding-agent bug-fix benchmark. **Target: 100 bugs** (30 easy, 40 medium, 30 hard). **Current executable dataset: 10 bugs** (3/4/3).
 
-> Current fixtures are Python in-memory API-domain functions, not actual HTTP Web APIs. This is a pilot, not a validated 100-case benchmark.
+> Current defects live in Python in-memory domain functions and are exposed through a runnable stdlib HTTP server; defect scoring still uses domain-level tests. This is a pilot, not a validated 100-case benchmark.
 
 ## What works
 
@@ -13,7 +13,7 @@ Experimental coding-agent bug-fix benchmark. **Target: 100 bugs** (30 easy, 40 m
 - Generic trusted command-line agent invocation with placeholders
 - Mock coding agent that deterministically repairs BUG-002
 - JSON scoring and per-level aggregate metrics
-- GitHub Actions for baseline and mock evaluator
+- GitHub Actions for baseline, HTTP smoke tests, and mock evaluator
 
 ## Quick start
 
@@ -23,6 +23,7 @@ Requires Python 3.12+.
 python3 scripts/validate_dataset.py
 python3 scripts/verify_baseline.py
 python3 -m unittest tests.test_agent_eval -v
+python3 -m unittest tests.test_http_api -v
 python3 -m benchmark.runner.agent_eval --case BUG-002 --agent mock \
   --command "python3 $PWD/scripts/mock_agent.py {prompt_file}"
 ```
@@ -51,6 +52,6 @@ The example flags are illustrative; adapt them to the actual CLI. Supported plac
 
 ## Integrity and limitations
 
-The evaluator does not expose tests or metadata in the agent's working directory. **This is not an OS security sandbox**: a local CLI can still access host files. The tests are in a public repository, so they are **not hidden from agents that can access GitHub**. No independent hidden-test server, actual Codex/OpenCode/ZCode native adapters, HTTP integration fixtures, or 100-case dataset yet.
+The evaluator does not expose tests or metadata in the agent's working directory. **This is not an OS security sandbox**: a local CLI can still access host files. The tests are in a public repository, so they are **not hidden from agents that can access GitHub**. No independent hidden-test server, actual Codex/OpenCode/ZCode native adapters, comprehensive HTTP defect tests, or 100-case dataset yet.
 
 See [Agent evaluation](docs/agent-evaluation.md), [Evaluation methodology](docs/evaluation-methodology.md), and [Implementation plan](docs/implementation-plan.md).
