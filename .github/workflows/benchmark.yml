@@ -19,6 +19,8 @@ jobs:
           python-version: '3.12'
       - name: Compile fixture
         run: python -m py_compile applications/sample-api/app.py
+      - name: HTTP API smoke tests
+        run: python -m unittest tests.test_http_api -v
       - name: Validate dataset
         run: python scripts/validate_dataset.py
       - name: Verify intentional baseline defects and regressions
