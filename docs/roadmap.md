@@ -1,9 +1,9 @@
 # Benchmark roadmap and acceptance criteria
 
-## Completed: Pilot 20 (v0.3)
+## Completed: Pilot 30 (v0.4)
 
-- 20 deliberately defective executable domain functions
-- 20 case metadata files and 20 agent-visible task files
+- 30 deliberately defective executable domain functions
+- 30 case metadata files and 30 agent-visible task files
 - FAIL_TO_PASS and PASS_TO_PASS verification
 - Baseline and dataset CI gates
 - Generic coding-agent command runner
@@ -13,7 +13,7 @@
 
 ## Not completed: production-grade 100-case benchmark
 
-1. **100 independent defects:** 80 more cases, each with an executable seed and failing defect-specific assertion. Do not duplicate existing cases under new IDs.
+1. **100 independent defects:** 70 more cases, each with an executable seed and failing defect-specific assertion. Do not duplicate existing cases under new IDs.
 2. **Real Web API coverage:** HTTP integration tests for every case; evaluate fixes at the HTTP boundary, not just Python function calls.
 3. **Multiple repositories/services:** realistic multi-service and database scenarios, especially for level 3.
 4. **Secure isolation:** container/microVM, read-only evaluator mounts, restricted network, process limits, and no host credential access.
