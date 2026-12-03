@@ -1,34 +1,56 @@
 # WebAPI-Bench-100
 
-An experimental coding-agent repair benchmark targeting **100 Web API defects** across three levels (30 easy / 40 medium / 30 hard).
+Experimental coding-agent bug-fix benchmark. **Target: 100 bugs** (30 easy, 40 medium, 30 hard). **Current executable dataset: 10 bugs** (3/4/3).
 
-## Current status
+> Current fixtures are Python in-memory API-domain functions, not actual HTTP Web APIs. This is a pilot, not a validated 100-case benchmark.
 
-**10-case executable pilot**, not the full 100-case dataset. The current fixtures are in-memory Python domain functions, **not HTTP Web APIs or distributed microservices**. Level 2/3 are category labels for intended complexity, not yet verified multi-service scenarios.
+## What works
 
-The baseline deliberately contains defects. A successful repair must make its bug test pass while preserving regressions.
-
-## Pilot cases
-
-| Level | IDs | Focus |
-|---|---|---|
-| 1 | BUG-001, 002, 003 | API contract, email normalization, pagination |
-| 2 | BUG-031, 032, 033, 034 | Transfer validation, stock, authorization, rollback |
-| 3 | BUG-071, 072, 073 | Idempotency, concurrency, compensation |
+- 10 reproducible seeded defects, case metadata, and agent-visible tasks
+- FAIL_TO_PASS and PASS_TO_PASS tests
+- Dataset validation and baseline integrity gate
+- Fresh per-case agent workspace and separate evaluator directory
+- Generic trusted command-line agent invocation with placeholders
+- Mock coding agent that deterministically repairs BUG-002
+- JSON scoring and per-level aggregate metrics
+- GitHub Actions for baseline and mock evaluator
 
 ## Quick start
 
+Requires Python 3.12+.
+
 ```bash
-python3 -m unittest discover -s tests -v
+python3 scripts/validate_dataset.py
 python3 scripts/verify_baseline.py
+python3 -m unittest tests.test_agent_eval -v
+python3 -m benchmark.runner.agent_eval --case BUG-002 --agent mock \
+  --command "python3 $PWD/scripts/mock_agent.py {prompt_file}"
 ```
 
-Expected: 10 bug tests fail intentionally. Regression tests pass.
+Expected: baseline integrity gate passes while the deliberately defective tests fail; the mock agent fixes BUG-002 and is scored as resolved.
 
-## Scope and limitations
+## Evaluate a trusted coding agent CLI
 
-This repository currently provides a runnable bug corpus and regression tests. It does **not** yet implement agent adapters for Codex/OpenCode/ZCode, per-case sandbox isolation, hidden tests, scoring dashboard, or real HTTP API fixtures. Those are next milestones.
+```bash
+python3 -m benchmark.runner.agent_eval --case BUG-001 --agent custom \
+  --command 'your-agent --prompt {prompt_file} --workdir {workspace}'
+```
 
-## Dataset
+The example flags are illustrative; adapt them to the actual CLI. Supported placeholders: `{prompt_file}`, `{workspace}`, `{case_id}`.
 
-See `dataset/manifest.json` for case identifiers and target distribution.
+## Repository layout
+
+- `applications/sample-api/app.py`: intentionally defective implementation
+- `dataset/`: manifest, metadata, agent-visible tasks
+- `tests/`: defect and regression tests
+- `benchmark/runner/`: baseline and isolated agent evaluation
+- `benchmark/metrics/`: result aggregation
+- `scripts/`: baseline validation and deterministic mock agent
+- `docs/`: methodology, architecture, limitations
+- `.github/workflows/`: CI verification
+
+## Integrity and limitations
+
+The evaluator does not expose tests or metadata in the agent's working directory. **This is not an OS security sandbox**: a local CLI can still access host files. The tests are in a public repository, so they are **not hidden from agents that can access GitHub**. No independent hidden-test server, actual Codex/OpenCode/ZCode native adapters, HTTP integration fixtures, or 100-case dataset yet.
+
+See [Agent evaluation](docs/agent-evaluation.md), [Evaluation methodology](docs/evaluation-methodology.md), and [Implementation plan](docs/implementation-plan.md).
