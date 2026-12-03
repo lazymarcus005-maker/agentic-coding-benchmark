@@ -173,3 +173,36 @@ def process_refund_once(refund_id:str,amount:int):
         process_refund_once.refunds=[]
     process_refund_once.refunds.append({"refund_id":refund_id,"amount":amount})  # BUG-076: duplicate refunds
     return len(process_refund_once.refunds)
+
+def slugify_title(value:str):
+    return value.strip().lower().replace(" ","_")  # BUG-022: slug uses hyphens
+
+def sanitize_tag(value:str):
+    return value.strip().lower()  # BUG-023: removes no leading hash marker
+
+def compute_tax(subtotal:float,rate:float):
+    return round(subtotal*rate,1)  # BUG-024: tax needs two decimals
+
+def is_weekend(weekday:int):
+    return weekday in (5,6)  # BUG-025: ISO weekday 6,7
+
+def extract_extension(filename:str):
+    return filename.split(".")[1] if "." in filename else ""  # BUG-026: multi-dot file
+
+def safe_percentage(part:int,total:int):
+    return (part/total)*100 if total else 100.0  # BUG-027: zero total must return zero
+
+def allow_role(user_roles:list[str],required:str):
+    return any(role.startswith(required) for role in user_roles)  # BUG-044: prefix role escalation
+
+def ensure_positive_quantity(quantity:int):
+    return quantity>=0  # BUG-045: zero quantity invalid
+
+def check_api_key(provided:str,expected:str):
+    return provided.lower()==expected.lower()  # BUG-046: keys are case sensitive
+
+def publish_event_once(event_id:str,payload:dict):
+    if not hasattr(publish_event_once,"events"):
+        publish_event_once.events=[]
+    publish_event_once.events.append({"id":event_id,"payload":payload})  # BUG-077: duplicate event
+    return len(publish_event_once.events)
