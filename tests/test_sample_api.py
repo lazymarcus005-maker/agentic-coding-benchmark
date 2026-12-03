@@ -201,5 +201,39 @@ class BugTests(unittest.TestCase):
         api.publish_event_once("evt-1",{"x":1})
         self.assertEqual(len(api.publish_event_once.events),1)
 
+
+    def test_bug_028(self):
+        self.assertEqual(api.normalize_postal_code(" ab12 "),"AB12")
+
+    def test_bug_029(self):
+        self.assertFalse(api.is_valid_page(0))
+
+    def test_bug_030(self):
+        self.assertEqual(api.format_customer_reference(12),"CUST-000012")
+
+    def test_bug_047(self):
+        self.assertFalse(api.check_transfer_recipient(7,[7]))
+
+    def test_bug_048(self):
+        self.assertFalse(api.validate_password_reset_age(160,100,60))
+
+    def test_bug_049(self):
+        self.assertFalse(api.can_modify_locked_account(True,True))
+
+    def test_bug_050(self):
+        self.assertTrue(api.check_withdrawal_balance(100,100))
+
+    def test_bug_051(self):
+        self.assertFalse(api.validate_requested_fields(["email_private"],["email"]))
+
+    def test_bug_052(self):
+        self.assertFalse(api.validate_callback_origin("eviltrusted.example","trusted.example"))
+
+    def test_bug_078(self):
+        api.record_inventory_adjustment_once.records=[]
+        api.record_inventory_adjustment_once("adjust-1",3)
+        api.record_inventory_adjustment_once("adjust-1",3)
+        self.assertEqual(len(api.record_inventory_adjustment_once.records),1)
+
 if __name__=="__main__":
     unittest.main()
