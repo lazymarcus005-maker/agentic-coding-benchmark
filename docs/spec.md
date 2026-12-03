@@ -4,7 +4,7 @@ Goal: compare coding agents on reproducible Web API defect repair.
 
 Target distribution: 30 easy, 40 medium, 30 hard.
 
-Pilot: 10 intentionally defective Python domain functions, 10 defect-specific tests, and regression checks.
+Pilot: 20 intentionally defective Python domain functions, 20 defect-specific tests, and regression checks.
 
 Evaluation gates:
 1. Candidate builds/imports
