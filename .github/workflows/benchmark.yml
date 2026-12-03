@@ -1,0 +1,32 @@
+name: Benchmark baseline quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile fixture
+        run: python -m py_compile applications/sample-api/app.py
+      - name: Validate dataset
+        run: python scripts/validate_dataset.py
+      - name: Verify intentional baseline defects and regressions
+        run: python scripts/verify_baseline.py
+      - name: Upload verification results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-results
+          path: results/latest.json
+          if-no-files-found: ignore
