@@ -19,6 +19,8 @@ jobs:
           python-version: '3.12'
       - name: Agent workspace isolation and scoring tests
         run: python -m unittest tests.test_agent_eval -v
+      - name: Scoring metrics tests
+        run: python -m unittest tests.test_metrics -v
       - name: Deterministic repair end-to-end
         run: python -m benchmark.runner.agent_eval --case BUG-002 --agent mock --command "python $PWD/scripts/mock_agent.py {prompt_file}" --output results/mock-evaluation.json
       - name: Upload evaluator results
