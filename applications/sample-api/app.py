@@ -107,3 +107,36 @@ def create_order_idempotent(key:str,sku:str):
     order={"id":len(ORDERS)+1,"key":key,"sku":sku}
     ORDERS.append(order)  # BUG-074: duplicate retry must not append
     return 201,order
+
+def normalize_phone(phone:str):
+    return phone.replace(" ","")  # BUG-010: dashes must be removed too
+
+def is_valid_discount(percent:int):
+    return 0<=percent<=100  # BUG-011: 100 percent is disallowed by policy
+
+def safe_product_title(product:dict):
+    return product.get("title","")  # BUG-012: fallback to name when title absent
+
+def truncate_description(value:str,max_length:int):
+    return value[:max_length+1]  # BUG-013: off-by-one truncation
+
+def convert_cents_to_dollars(cents:int):
+    return cents//100  # BUG-014: loses fractional dollars
+
+def filter_active_users(users:list[dict]):
+    return [u for u in users if u.get("active") is not False]  # BUG-015: missing active treated as active
+
+def check_order_owner(order:dict,request_user_id:int):
+    return order.get("owner_id")==str(request_user_id)  # BUG-038: integer/string mismatch
+
+def enforce_daily_limit(used:int,amount:int,limit:int):
+    return used+amount<limit  # BUG-039: exact limit should be allowed
+
+def verify_webhook_signature(provided:str,expected:str):
+    return provided.startswith(expected)  # BUG-040: accepts appended garbage
+
+def settle_payment_once(payment_id:str,amount:int):
+    if not hasattr(settle_payment_once,"ledger"):
+        settle_payment_once.ledger=[]
+    settle_payment_once.ledger.append({"payment_id":payment_id,"amount":amount})  # BUG-075: replay
+    return len(settle_payment_once.ledger)
