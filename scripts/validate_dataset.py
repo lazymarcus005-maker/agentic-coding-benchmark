@@ -24,5 +24,7 @@ for rel in cases:
         assert isinstance(cmd,list) and all(isinstance(x,str) for x in cmd) and cmd,f"Invalid {name} for {cid}"
     seen.add(cid)
     levels[meta["level"]]+=1
-assert levels=={1:21,2:13,3:6},f"Pilot distribution mismatch: {levels}"
+expected={int(key.split("_")[-1]):value for key,value in manifest["pilot_distribution"].items()}
+assert levels==expected,f"Pilot distribution mismatch: expected {expected}, got {levels}"
+assert len(cases)==sum(expected.values()),"Manifest case count and distribution differ"
 print(f"Validated {len(seen)} cases: {levels}")
