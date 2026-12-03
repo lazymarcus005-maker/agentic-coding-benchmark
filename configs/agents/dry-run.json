@@ -1,0 +1,6 @@
+{
+  "id": "dry-run",
+  "type": "baseline-only",
+  "enabled": true,
+  "description": "Runs checks against intentionally broken fixtures; no coding agent invoked."
+}
