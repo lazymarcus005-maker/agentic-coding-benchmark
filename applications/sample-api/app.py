@@ -163,7 +163,7 @@ def can_access_tenant(resource_tenant:str,user_tenant:str):
     return resource_tenant.lower().startswith(user_tenant.lower())  # BUG-041: prefix bypass
 
 def validate_transfer_currency(source_currency:str,target_currency:str):
-    return source_currency.lower()==target_currency.lower()  # BUG-042: only exact codes accepted
+    return source_currency.strip().lower()==target_currency.strip().lower()  # BUG-042: improperly accepts padded codes
 
 def verify_etag(if_match:str,current_version:int):
     return if_match.endswith(str(current_version))  # BUG-043: accepts malformed etag
