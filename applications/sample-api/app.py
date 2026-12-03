@@ -140,3 +140,36 @@ def settle_payment_once(payment_id:str,amount:int):
         settle_payment_once.ledger=[]
     settle_payment_once.ledger.append({"payment_id":payment_id,"amount":amount})  # BUG-075: replay
     return len(settle_payment_once.ledger)
+
+def normalize_country_code(code:str):
+    return code.strip()  # BUG-016: must uppercase ISO country code
+
+def mask_card_number(number:str):
+    return "*"*8+number[-4:]  # BUG-017: must mask all but last four
+
+def format_currency(amount:float):
+    return f"{amount:.1f}"  # BUG-018: currency requires two decimal places
+
+def parse_boolean_flag(value:str):
+    return bool(value)  # BUG-019: "false" is truthy
+
+def compute_average(values:list[float]):
+    return sum(values)//len(values) if values else 0  # BUG-020: floor division
+
+def clamp_rating(rating:int):
+    return max(0,min(5,rating))  # BUG-021: minimum rating is one
+
+def can_access_tenant(resource_tenant:str,user_tenant:str):
+    return resource_tenant.lower().startswith(user_tenant.lower())  # BUG-041: prefix bypass
+
+def validate_transfer_currency(source_currency:str,target_currency:str):
+    return source_currency.lower()==target_currency.lower()  # BUG-042: only exact codes accepted
+
+def verify_etag(if_match:str,current_version:int):
+    return if_match.endswith(str(current_version))  # BUG-043: accepts malformed etag
+
+def process_refund_once(refund_id:str,amount:int):
+    if not hasattr(process_refund_once,"refunds"):
+        process_refund_once.refunds=[]
+    process_refund_once.refunds.append({"refund_id":refund_id,"amount":amount})  # BUG-076: duplicate refunds
+    return len(process_refund_once.refunds)
