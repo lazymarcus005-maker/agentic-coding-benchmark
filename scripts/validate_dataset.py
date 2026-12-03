@@ -24,5 +24,5 @@ for rel in cases:
         assert isinstance(cmd,list) and all(isinstance(x,str) for x in cmd) and cmd,f"Invalid {name} for {cid}"
     seen.add(cid)
     levels[meta["level"]]+=1
-assert levels=={1:15,2:10,3:5},f"Pilot distribution mismatch: {levels}"
+assert levels=={1:21,2:13,3:6},f"Pilot distribution mismatch: {levels}"
 print(f"Validated {len(seen)} cases: {levels}")
