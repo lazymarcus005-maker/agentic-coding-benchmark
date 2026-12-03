@@ -266,5 +266,30 @@ class BugTests(unittest.TestCase):
     def test_bug_062(self):
         self.assertFalse(api.verify_payment_currency("usd","USD"))
 
+
+    def test_bug_063(self):
+        self.assertTrue(api.can_read_private_record(7,7,False))
+
+    def test_bug_064(self):
+        self.assertFalse(api.verify_order_state_transition("cancelled","shipped"))
+
+    def test_bug_065(self):
+        self.assertTrue(api.validate_billing_period(10,10))
+
+    def test_bug_066(self):
+        self.assertFalse(api.validate_csv_column("Email",["email"]))
+
+    def test_bug_067(self):
+        self.assertFalse(api.validate_webhook_timestamp(100,110,30))
+
+    def test_bug_068(self):
+        self.assertFalse(api.can_access_archived_document(True,"admin"))
+
+    def test_bug_069(self):
+        self.assertFalse(api.verify_invoice_total(100,10,100))
+
+    def test_bug_070(self):
+        self.assertFalse(api.validate_otp_attempts(5,5))
+
 if __name__=="__main__":
     unittest.main()
