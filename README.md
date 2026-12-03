@@ -1,12 +1,12 @@
 # WebAPI-Bench-100
 
-Experimental coding-agent bug-fix benchmark. **Target: 100 bugs** (30 easy, 40 medium, 30 hard). **Current executable dataset: 50 bugs** (3/4/3).
+Experimental coding-agent bug-fix benchmark. **Target: 100 bugs** (30 easy, 40 medium, 30 hard). **Current executable dataset: 60 bugs** (3/4/3).
 
 > Current defects live in Python in-memory domain functions and are exposed through a runnable stdlib HTTP server; defect scoring still uses domain-level tests. This is a pilot, not a validated 100-case benchmark.
 
 ## What works
 
-- 50 reproducible seeded defects, case metadata, and agent-visible tasks
+- 60 reproducible seeded defects, case metadata, and agent-visible tasks
 - FAIL_TO_PASS and PASS_TO_PASS tests
 - Dataset validation and baseline integrity gate
 - Fresh per-case agent workspace and separate evaluator directory
