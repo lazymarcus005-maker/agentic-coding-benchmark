@@ -235,5 +235,36 @@ class BugTests(unittest.TestCase):
         api.record_inventory_adjustment_once("adjust-1",3)
         self.assertEqual(len(api.record_inventory_adjustment_once.records),1)
 
+
+    def test_bug_053(self):
+        self.assertTrue(api.verify_session_user(7,7))
+
+    def test_bug_054(self):
+        self.assertTrue(api.validate_refund_amount(100,100))
+
+    def test_bug_055(self):
+        self.assertFalse(api.enforce_max_batch_size(101,100))
+
+    def test_bug_056(self):
+        self.assertFalse(api.is_authorized_scope(["payments:read-only"],"payments:read"))
+
+    def test_bug_057(self):
+        self.assertFalse(api.validate_account_status("suspended"))
+
+    def test_bug_058(self):
+        self.assertFalse(api.is_safe_redirect("https://trusted.example.evil/path","trusted.example"))
+
+    def test_bug_059(self):
+        self.assertTrue(api.validate_order_total(50,50))
+
+    def test_bug_060(self):
+        self.assertFalse(api.check_resource_version(8,7))
+
+    def test_bug_061(self):
+        self.assertFalse(api.can_cancel_order("shipped"))
+
+    def test_bug_062(self):
+        self.assertFalse(api.verify_payment_currency("usd","USD"))
+
 if __name__=="__main__":
     unittest.main()
