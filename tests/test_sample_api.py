@@ -167,5 +167,39 @@ class BugTests(unittest.TestCase):
         api.process_refund_once("refund-1",100)
         self.assertEqual(len(api.process_refund_once.refunds),1)
 
+
+    def test_bug_022(self):
+        self.assertEqual(api.slugify_title("Hello World"),"hello-world")
+
+    def test_bug_023(self):
+        self.assertEqual(api.sanitize_tag(" #Python "),"python")
+
+    def test_bug_024(self):
+        self.assertEqual(api.compute_tax(12.34,0.075),0.93)
+
+    def test_bug_025(self):
+        self.assertTrue(api.is_weekend(7))
+
+    def test_bug_026(self):
+        self.assertEqual(api.extract_extension("report.final.pdf"),"pdf")
+
+    def test_bug_027(self):
+        self.assertEqual(api.safe_percentage(0,0),0.0)
+
+    def test_bug_044(self):
+        self.assertFalse(api.allow_role(["admin-readonly"],"admin"))
+
+    def test_bug_045(self):
+        self.assertFalse(api.ensure_positive_quantity(0))
+
+    def test_bug_046(self):
+        self.assertFalse(api.check_api_key("AbC123","abc123"))
+
+    def test_bug_077(self):
+        api.publish_event_once.events=[]
+        api.publish_event_once("evt-1",{"x":1})
+        api.publish_event_once("evt-1",{"x":1})
+        self.assertEqual(len(api.publish_event_once.events),1)
+
 if __name__=="__main__":
     unittest.main()
